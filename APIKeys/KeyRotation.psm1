@@ -50,10 +50,11 @@ function Update-VaultAPIKey {
 
     Write-Host "Updating secret '$Name' ($secretId) in Bitwarden Secrets Manager..." -ForegroundColor Cyan
 
-    # 2. Ensure we have the BWS Access token
-    # Get-BwsAccessToken is an internal function in APIKeys, but Connect-Bitwarden is exported.
-    # We can trigger a quick load to ensure auth is active.
-    Connect-Bitwarden
+    # 2. Ensure BWS_ACCESS_TOKEN is set. Connect-Bitwarden alone is not enough:
+    # a fresh login clears BWS_ACCESS_TOKEN, and bws then fails with
+    # "Missing access token". Get-BwsAccessToken restores it from the keychain
+    # or re-reads it from the vault item (logging in / unlocking if needed).
+    Get-BwsAccessToken
 
     # 3. Use BWS CLI to edit the secret
     try {
@@ -75,9 +76,18 @@ function Update-VaultAPIKey {
         return
     }
 
-    # 4. Reload the specific key into the current session
+    # 4. Reload the key into the current session. Write the new value straight
+    # into the keychain cache, then reload from it. Do NOT use -NoCache here:
+    # that also drops BW_SESSION / BWS_ACCESS_TOKEN and forces a vault unlock,
+    # which can fail after the vault write already succeeded and leave the old
+    # value cached.
     Write-Host "🔄 Reloading '$Name' into current environment..." -ForegroundColor Cyan
-    Set-AllAPIKeys -Only $Name -Quiet -NoCache
+    Save-GitInitCredential -Key "secret:$secretId" -Value $NewValue
+    $result = Set-AllAPIKeys -Only $Name -Quiet
+    if ($null -eq $result -or $result.Success -lt 1) {
+        Write-Warning "Vault was updated, but '$Name' could not be reloaded. Run: load_keys -Only $Name"
+        return
+    }
 
     Write-Host "🚀 Done! Your terminal is using the new key." -ForegroundColor Green
 }

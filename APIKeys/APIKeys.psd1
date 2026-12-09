@@ -6,7 +6,7 @@
     Description       = 'Loads API keys from Bitwarden Secrets Manager into environment variables.'
     PowerShellVersion = '7.0'
     FunctionsToExport = @(
-        'Get-BwsSecretValue','Get-APIKeyMap','Set-AllAPIKeys','Clear-APIKeyEnv',
+        'Get-BwsAccessToken','Get-BwsSecretValue','Get-APIKeyMap','Set-AllAPIKeys','Clear-APIKeyEnv',
         'Set-APIKeysConfig','Import-APIKeysConfig','Connect-Bitwarden',
         'Show-APIKeysConfig','Save-APIKeysConfig','Get-APIKeysConfigPath',
         'Initialize-APIKeysConfigFile','Add-APIKey','Remove-APIKey','Set-APIKeysConfigField',
