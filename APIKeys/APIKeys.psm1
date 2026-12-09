@@ -772,6 +772,11 @@ function Connect-Bitwarden {
 }
 
 function Get-BwsAccessToken {
+    <#
+    .SYNOPSIS
+        Ensures BWS_ACCESS_TOKEN is set: env, then OS keychain, then the bw vault item
+        (logging in / unlocking via Connect-Bitwarden if needed).
+    #>
     [CmdletBinding()]
     param(
         [string]$BwsTokenItemIdOrName = $script:BwsTokenItem,
@@ -989,7 +994,7 @@ function Clear-APIKeyEnv {
 
 Set-Alias -Name load_keys -Value Set-AllAPIKeys
 Export-ModuleMember -Function `
-    Get-BwsSecretValue, Get-APIKeyMap, Set-AllAPIKeys, Clear-APIKeyEnv, `
+    Get-BwsAccessToken, Get-BwsSecretValue, Get-APIKeyMap, Set-AllAPIKeys, Clear-APIKeyEnv, `
     Set-APIKeysConfig, Import-APIKeysConfig, Connect-Bitwarden, `
     Show-APIKeysConfig, Save-APIKeysConfig, Get-APIKeysConfigPath, `
     Initialize-APIKeysConfigFile, Add-APIKey, Remove-APIKey, Set-APIKeysConfigField, `

@@ -231,7 +231,8 @@ echo $PROFILE
 | ---------------------------------- | -------------------------------------------------------------- |
 | `Set-AllAPIKeys` / `load_keys`     | Load keys per `KeyMap` (`-Only`, `-Except`, `-Quiet`, `-NoCache`). |
 | `Clear-APIKeyEnv`                  | Unset all key-map env vars (`-ClearBitwardenSession`).         |
-| `Update-VaultAPIKey`               | Update a secret in BWS and reload it locally.                  |
+| `Update-VaultAPIKey`               | Update a secret in BWS and reload it locally (KeyRotation module, imported by `init.ps1`). |
+| `Get-BwsAccessToken`               | Ensure `BWS_ACCESS_TOKEN` is set (keychain, else vault item).  |
 | `Get-APIKeyMap`                    | Print the loaded key map.                                      |
 | `Connect-Bitwarden`                | Ensure `bw` is logged-in and unlocked.                         |
 | `Initialize-APIKeysConfigFile`     | Create a new config file (`-Path`, `-BwsTokenItem`, `-BwsCliPath`). |
